@@ -130,6 +130,47 @@ type Migration struct {
 	Run  func(db *gorm.DB) error
 }
 
+// ExtensionRoute is one HTTP route contributed by a ServerExtension.
+//
+// The core mounts a non-public route on the authenticated API mux with the
+// /api/v1 prefix already stripped (so Pattern reads
+// "GET /integrations/<name>/..."), and a public route on the unauthenticated
+// root mux (so Pattern reads "GET /public/...", the full host path). Both use
+// the standard http.ServeMux method-and-path pattern syntax, including
+// "{wildcard}" path values read back through r.PathValue.
+type ExtensionRoute struct {
+	// Pattern is the http.ServeMux pattern, eg "GET /integrations/x/pages/{slug}".
+	Pattern string
+	// Handler serves the route. A nil handler is ignored.
+	Handler http.HandlerFunc
+	// Public mounts the route on the root mux without authentication. It is for
+	// genuinely public data only (for example the active landing variant an
+	// anonymous visitor must render).
+	Public bool
+}
+
+// ServerExtension is the single generic seam through which a compiled-in
+// integration contributes server-side behaviour to the core. It carries no
+// integration name: the core only sees a model list, migration steps and route
+// table, so a build without the integration simply contributes nothing and
+// neither the core nor this module knows which integrations exist.
+//
+// A definition may also use the older top-level ModelProviders, Migrations and
+// RouteRegistrar fields; both shapes are merged by the core registry. New
+// integrations should prefer this one so their server wiring reads as a single
+// declaration.
+type ServerExtension struct {
+	// Models are extra GORM models the core auto-migrates at startup. They are
+	// migrated (and therefore their tables created) before Migrations run.
+	Models []interface{}
+	// Migrations are extra migration steps, run after Models in declaration
+	// order. Use them for seeding and other idempotent data work.
+	Migrations []Migration
+	// Routes are HTTP routes on the authenticated API mux (Public false) and the
+	// root/public mux (Public true).
+	Routes []ExtensionRoute
+}
+
 type BotIdentityConfig struct {
 	Username    string `json:"username"`
 	Email       string `json:"email,omitempty"`
@@ -192,6 +233,10 @@ type Definition struct {
 	Labels               []string
 	ModelProviders       []func() []interface{}
 	RouteRegistrar       func(v1Private *http.ServeMux, root *http.ServeMux)
+	// ServerExtension is the generic server-side contribution of this
+	// integration (models, migrations and routes). It is optional and carries no
+	// integration name, so the core stays unaware of which integrations exist.
+	ServerExtension *ServerExtension
 	Functions            map[string]Function
 	SharedConfigDefaults func(current map[string]interface{}) map[string]interface{}
 	ToolDefinitions      []toolinterface.Definition

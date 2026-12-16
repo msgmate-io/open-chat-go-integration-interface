@@ -24,7 +24,11 @@ import (
 //     core: it supplies the system prompt, tool set, tool-init and turn hooks,
 //     and the core runs the same provider streaming, persistence, confirmation
 //     and compaction path it uses for every native bot.
-const HostVersion = 5
+//   - 6: Sessions exposes short-lived, user-scoped session minting so an
+//     integration that runs outside an HTTP request (a scheduled controller, a
+//     background worker) can call the core's authenticated API as its
+//     configured owner without storing a long-lived API token.
+const HostVersion = 6
 
 // Value is a single resolved runtime configuration entry.
 type Value struct {
@@ -124,6 +128,10 @@ type Host interface {
 	// persistence, streaming frames, confirmations, compaction and the
 	// generation registry.
 	Agent() Agent
+	// Sessions mints and revokes short-lived, user-scoped session credentials so
+	// an integration that runs outside an HTTP request can call the core's
+	// authenticated API as its configured owner.
+	Sessions() Sessions
 }
 
 var (

@@ -230,13 +230,13 @@ type Definition struct {
 	// /integrations overview (e.g. "core", "full"). The build tooling also
 	// derives "core"/"full" from the selected integration profile and merges
 	// them with these.
-	Labels               []string
-	ModelProviders       []func() []interface{}
-	RouteRegistrar       func(v1Private *http.ServeMux, root *http.ServeMux)
+	Labels         []string
+	ModelProviders []func() []interface{}
+	RouteRegistrar func(v1Private *http.ServeMux, root *http.ServeMux)
 	// ServerExtension is the generic server-side contribution of this
 	// integration (models, migrations and routes). It is optional and carries no
 	// integration name, so the core stays unaware of which integrations exist.
-	ServerExtension *ServerExtension
+	ServerExtension      *ServerExtension
 	Functions            map[string]Function
 	SharedConfigDefaults func(current map[string]interface{}) map[string]interface{}
 	ToolDefinitions      []toolinterface.Definition

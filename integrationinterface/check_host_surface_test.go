@@ -30,6 +30,7 @@ func (testHostStub) Workspace() Workspace      { return nil }
 func (testHostStub) Users() UsersService       { return nil }
 func (testHostStub) Web() Web                  { return nil }
 func (testHostStub) Tokens() Tokens            { return nil }
+func (testHostStub) Sessions() Sessions        { return nil }
 func (testHostStub) Tools() Tools              { return nil }
 func (testHostStub) Agent() Agent              { return nil }
 

@@ -165,6 +165,38 @@ type CIFailureEventSinkRef struct {
 	Sink            CIFailureEventFunc
 }
 
+// InteractionEventSinkRef pairs an integration name with its registered
+// interaction lifecycle sink.
+type InteractionEventSinkRef struct {
+	IntegrationName string
+	Sink            InteractionEventFunc
+}
+
+// InteractionEventSinks returns the interaction lifecycle sinks declared by
+// registered integrations, ordered by integration name. Compiled-out
+// integrations contribute nothing, so the fan-out mirrors the build's
+// integration profile.
+func InteractionEventSinks() []InteractionEventSinkRef {
+	mu.RLock()
+	defer mu.RUnlock()
+
+	names := make([]string, 0, len(definitions))
+	for name := range definitions {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+
+	out := make([]InteractionEventSinkRef, 0, len(names))
+	for _, name := range names {
+		def := definitions[name]
+		if def.InteractionEventSink == nil {
+			continue
+		}
+		out = append(out, InteractionEventSinkRef{IntegrationName: name, Sink: def.InteractionEventSink})
+	}
+	return out
+}
+
 // CIFailureEventSinks returns the CI-failure relay sinks declared by registered
 // integrations, ordered by integration name. Compiled-out integrations
 // contribute nothing, so the relay always mirrors the integration profile of

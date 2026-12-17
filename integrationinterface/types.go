@@ -256,6 +256,12 @@ type Definition struct {
 	// registered sink as a no-op. Sinks must be concurrency-safe and must not
 	// block the emitting CI run.
 	CIFailureEventSink CIFailureEventFunc
+	// InteractionEventSink, when set, receives interaction lifecycle events
+	// (started/finished) for chats that involve an automated participant. It is
+	// optional: integrations that do not implement it are unaffected, and the
+	// core treats an event with no registered sink as a no-op. Sinks must be
+	// concurrency-safe and must not block the request path.
+	InteractionEventSink InteractionEventFunc
 	// CLICommands declares extra `open-chat` subcommands contributed by this
 	// integration. Compiled-out integrations contribute nothing, so CLI
 	// extensions always mirror the integration profile of the build.

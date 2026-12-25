@@ -5,7 +5,7 @@ import (
 	"io/fs"
 	"net/http"
 
-	"github.com/msgmate-io/go-tool-interface/toolinterface"
+	"git.msgmate.io/open-chat/open-chat-go-tool-interface/toolinterface"
 	"github.com/urfave/cli/v3"
 	"gorm.io/gorm"
 )

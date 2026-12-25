@@ -12,11 +12,11 @@ const ciFailureRelayTestPayload = `{
   "schema_version": 1,
   "kind": "ci_failure",
   "provider": "github",
-  "repo": "https://github.com/msgmate-io/open-chat-go.git",
+  "repo": "https://git.msgmate.io/open-chat/open-chat-go.git",
   "pr_number": 822,
   "branch": "refs/heads/ci-606-relay-payload-parity",
   "sha": "1f9c0ffee",
-  "run_url": "https://github.com/msgmate-io/open-chat-go/actions/runs/1",
+  "run_url": "https://git.msgmate.io/open-chat/open-chat-go/actions/runs/1",
   "failing_jobs": ["test", "build"],
   "failure_logs": "--- FAIL: TestRelay (0.01s)\n    relay_test.go:42: boom\nFAIL",
   "attempt": 1,
@@ -33,7 +33,7 @@ func TestParseCIFailureEventAcceptsRelayedPayload(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ParseCIFailureEvent(relayed payload): %v", err)
 	}
-	if event.Repo != "https://github.com/msgmate-io/open-chat-go.git" {
+	if event.Repo != "https://git.msgmate.io/open-chat/open-chat-go.git" {
 		t.Fatalf("repo not decoded verbatim: %q", event.Repo)
 	}
 	if event.PRNumber != 822 || event.Attempt != 1 {
@@ -48,7 +48,7 @@ func TestParseCIFailureEventAcceptsRelayedPayload(t *testing.T) {
 	if got, want := event.TargetKind(), CIFailureTargetPR; got != want {
 		t.Fatalf("TargetKind = %q, want %q", got, want)
 	}
-	if got, want := event.FixSessionKey(), "msgmate-io/open-chat-go#pr-822"; got != want {
+	if got, want := event.FixSessionKey(), "open-chat/open-chat-go#pr-822"; got != want {
 		t.Fatalf("FixSessionKey = %q, want %q", got, want)
 	}
 	if event.IsZero() {

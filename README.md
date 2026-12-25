@@ -21,8 +21,8 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/msgmate-io/go-integration-interface/integrationinterface"
-	"github.com/msgmate-io/go-tool-interface/toolinterface"
+	"git.msgmate.io/open-chat/open-chat-go-integration-interface/integrationinterface"
+	"git.msgmate.io/open-chat/open-chat-go-tool-interface/toolinterface"
 )
 
 func init() {

@@ -239,6 +239,15 @@ type Definition struct {
 	ServerExtension      *ServerExtension
 	Functions            map[string]Function
 	SharedConfigDefaults func(current map[string]interface{}) map[string]interface{}
+	// ExtendDefaultConfig declares default values the core merges into the
+	// resolved open-chat server configuration document before applying it.
+	// Keys follow the top-level open-chat config schema (for example
+	// `bootstrap`, `env`, `integrations`). Defaults only fill missing map keys;
+	// list values are appended without duplicates so several integrations can
+	// contribute to a shared list (for example
+	// `bootstrap.cross_context.sources`). Explicit user configuration always
+	// wins over an integration default.
+	ExtendDefaultConfig  map[string]interface{}
 	ToolDefinitions      []toolinterface.Definition
 	RuntimeEnvVars       []RuntimeEnvVar
 	RuntimeConfigAliases []RuntimeConfigAlias

@@ -130,3 +130,10 @@ expose `fs.FS`, `http.ServeMux` or `gorm.DB`. See the repository docs
 (`frontend/pages/docs/content/integration-host-migration.mdx`) for the migration
 recipe.
 
+
+## Development guide
+
+See [`DEVELOPMENT.md`](DEVELOPMENT.md) for the integration development guide:
+definition fields, the Host boundary, frontend pages, config defaults
+(`ExtendDefaultConfig` / `CrossContextDevelopmentConfig`), documentation and
+the local development workflow.

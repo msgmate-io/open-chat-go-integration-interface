@@ -153,7 +153,10 @@ func DispatchCIFailureEvent(ctx context.Context, event CIFailureEvent) error {
 // events match interaction tags regardless of the URL form used by the emitter.
 func normalizeCIRepo(repo string) string {
 	v := strings.ToLower(strings.TrimSpace(repo))
-	for _, prefix := range []string{"https://github.com/", "http://github.com/", "git@github.com:", "github.com/"} {
+	for _, prefix := range []string{
+		"https://github.com/", "http://github.com/", "git@github.com:", "github.com/",
+		"https://git.msgmate.io/", "http://git.msgmate.io/", "ssh://git@git.msgmate.io/", "git@git.msgmate.io:", "git.msgmate.io/",
+	} {
 		v = strings.TrimPrefix(v, prefix)
 	}
 	v = strings.TrimSuffix(v, ".git")

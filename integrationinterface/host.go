@@ -28,7 +28,11 @@ import (
 //     integration that runs outside an HTTP request (a scheduled controller, a
 //     background worker) can call the core's authenticated API as its
 //     configured owner without storing a long-lived API token.
-const HostVersion = 6
+//   - 7: Secrets exposes the core secretstore seal/unseal surface and deferred
+//     tvault config resolution so integrations can protect stored credentials
+//     at rest and accept config-level $tvault references without carrying a
+//     bespoke encryption-key setting.
+const HostVersion = 7
 
 // Value is a single resolved runtime configuration entry.
 type Value struct {
@@ -132,6 +136,9 @@ type Host interface {
 	// an integration that runs outside an HTTP request can call the core's
 	// authenticated API as its configured owner.
 	Sessions() Sessions
+	// Secrets exposes the core's shared secretstore seal/unseal surface for
+	// at-rest credential protection and deferred tvault config references.
+	Secrets() Secrets
 }
 
 var (

@@ -25,7 +25,7 @@ var hostSurfaceBuckets = HostSurfaceBuckets{
 	"storage":    {"Storage", "Chat", "Workspace", "Users"},
 	"http":       {"HTTP"},
 	"logging":    {"Logger"},
-	"security":   {"Tokens", "Sessions"},
+	"security":   {"Tokens", "Sessions", "Secrets"},
 	"web":        {"Web"},
 	"tools":      {"Tools"},
 	"agent":      {"Agent"},
@@ -81,6 +81,8 @@ func checkHostSurfaceWith(h Host, buckets HostSurfaceBuckets) error {
 				_, ok = h.(interface{ Tokens() Tokens })
 			case "Sessions":
 				_, ok = h.(interface{ Sessions() Sessions })
+			case "Secrets":
+				_, ok = h.(interface{ Secrets() Secrets })
 			case "Tools":
 				_, ok = h.(interface{ Tools() Tools })
 			case "Agent":
